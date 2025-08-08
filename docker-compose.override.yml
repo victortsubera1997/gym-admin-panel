@@ -1,0 +1,32 @@
+version: '3.9'
+
+services:
+  backend:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - ./my-app/backend:/app
+    command: sh -c "npm install && npm run dev"
+    environment:
+      - PORT=5050
+      - MONGODB_URI=mongodb://mongo:27017/gym
+      - JWT_SECRET=${JWT_SECRET:-devsecret}
+    ports:
+      - "5050:5050"
+    depends_on:
+      - mongo
+
+  admin:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - ./admin-panel:/app
+    command: sh -c "npm install && BROWSER=none npm start"
+    environment:
+      - CHOKIDAR_USEPOLLING=1
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+

@@ -1,0 +1,24 @@
+# Node
+node_modules/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build artifacts
+admin-panel/build/
+admin-panel/.cache/
+my-app/.expo/
+my-app/dist/
+
+# Editor/OS
+.DS_Store
+.idea/
+.vscode/
+
+# Env
+.env
+.env.*
+
+# Docker
+mongo_data/
